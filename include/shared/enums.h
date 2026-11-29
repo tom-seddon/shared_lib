@@ -216,7 +216,7 @@ void from_json(const nlohmann::json &j, Enum<T> &e) {
     if (traits->may_deserialize_numbers) {
         if (j.is_number()) {
             typename EnumTraits<T>::BaseType j_value = j.get<typename EnumTraits<T>::BaseType>();
-            if (const EnumValue *value = traits->FindEnumValue(j_value)) {
+            if (traits->FindEnumValue(j_value)) {
                 e.value = (typename EnumTraits<T>::EnumType)j_value;
                 return;
             }
