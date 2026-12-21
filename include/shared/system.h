@@ -275,8 +275,8 @@ int IsDebuggerAttached(void);
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////
 
-#define STRINGIZE(A) STRINGIZE_2(A)
-#define STRINGIZE_2(A) #A
+#define STRINGIZE(...) STRINGIZE_2(__VA_ARGS__)
+#define STRINGIZE_2(...) #__VA_ARGS__
 
 #define CONCAT2(A, B) CONCAT2_2(A, B)
 #define CONCAT2_2(A, B) A##B
