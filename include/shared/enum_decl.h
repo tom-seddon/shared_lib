@@ -82,7 +82,12 @@
     };                                                                                \
                                                                                       \
     EEND__USED_RETAIN()                                                               \
-    inline const EnumTraits<ENAME> EnumTraits<ENAME>::s_traits;
+    inline const EnumTraits<ENAME> EnumTraits<ENAME>::s_traits;                       \
+                                                                                      \
+    template <>                                                                       \
+    inline const EnumTraitsBase *GetEnumTraitsForType<ENAME>() {                      \
+        return &EnumTraits<ENAME>::s_traits;                                          \
+    }
 
 EEND__EXTRA()
 
@@ -93,7 +98,12 @@ EEND__EXTRA()
 
 #define NBEGIN_DERIVED(TYPE)                                              \
     EPREFIX const char *UNUSED CONCAT3(Get, ENAME, EnumName)(TYPE value); \
-    EPREFIX const EnumTraitsBase *CONCAT3(Get, ENAME, EnumTraits)();
+    EPREFIX const EnumTraitsBase *CONCAT3(Get, ENAME, EnumTraits)();      \
+                                                                          \
+    template <>                                                           \
+    inline const EnumTraitsBase *GetEnumTraitsForType<ENAME>() {          \
+        return CONCAT3(Get, ENAME, EnumTraits)();                         \
+    }
 
 #define NBEGIN() NBEGIN_DERIVED(ENAME)
 #define NEND()

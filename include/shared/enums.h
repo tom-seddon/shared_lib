@@ -175,6 +175,12 @@ class EnumTraitsBase {
   private:
 };
 
+// specialized as required.
+template <class T>
+inline const EnumTraitsBase *GetEnumTraitsForType() {
+    return nullptr;
+}
+
 template <class T>
 class EnumTraitsBaseTyped : public EnumTraitsBase {
   public:
