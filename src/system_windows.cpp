@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <vfw.h>
 #include <vector>
+#include <bcrypt.h>
 
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////
@@ -457,4 +458,17 @@ FARPROC FindProcAddress2(const char *dll, const char *name) {
     }
 
     return proc;
+}
+
+//////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////
+
+int getentropy(void *buffer, size_t length) {
+    NTSTATUS status = BCryptGenRandom(BCRYPT_RNG_ALG_HANDLE, (unsigned char *)buffer, length, 0);
+    if (status == 0) {
+        return 0;
+    } else {
+        errno = EINVAL;
+        return -1;
+    }
 }

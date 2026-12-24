@@ -85,7 +85,7 @@ if(UNIX)
 endif()
 
 if(WIN32)
-  target_link_libraries(shared_lib INTERFACE rpcrt4.lib)
+  target_link_libraries(shared_lib INTERFACE rpcrt4.lib Bcrypt.lib)
 endif()
 
 target_compile_definitions(shared_lib PUBLIC
