@@ -38,6 +38,9 @@ if(${CMAKE_C_COMPILER_ID} MATCHES "GNU|Clang")
 
     # moan about missing C++ overrides.
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wsuggest-override")
+
+    # gcc allows this one for C++ only.
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-invalid-offsetof")
   endif()
 
   if(${CMAKE_C_COMPILER_ID} MATCHES "Clang")
