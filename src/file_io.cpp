@@ -14,14 +14,14 @@
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////
 
-FILE *fopenUTF8(const char *path, const char *mode) {
+FILE *fopenUTF8(const char *path, const char *fopen_mode) {
 #if SYSTEM_WINDOWS
 
-    return _wfopen(GetWideString(path).c_str(), GetWideString(mode).c_str());
+    return _wfopen(GetWideString(path).c_str(), GetWideString(fopen_mode).c_str());
 
 #else
 
-    return fopen(path, mode); //non-UTF8 ok
+    return fopen(path, fopen_mode); //non-UTF8 ok
 
 #endif
 }

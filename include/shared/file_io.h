@@ -17,7 +17,7 @@ struct LogSet;
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////
 
-FILE *fopenUTF8(const char *path, const char *mode);
+FILE *fopenUTF8(const char *path, const char *fopen_mode);
 
 int fseek64(FILE *stream, int64_t offset, int origin);
 int64_t ftell64(FILE *stream);

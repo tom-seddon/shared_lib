@@ -2,9 +2,9 @@
 //////////////////////////////////////////////////////////////////////////
 
 #define ENAME LoadFlag
-EBEGIN()
+EBEGIN_DERIVED(uint32_t)
 // If set, don't print a warning if the file doesn't exist.
-EPNV(MightNotExist, 1)
+EPN_BIT_FLAG(MightNotExist, 0)
 EEND()
 #undef ENAME
 
@@ -12,9 +12,9 @@ EEND()
 //////////////////////////////////////////////////////////////////////////
 
 #define ENAME SaveFlag
-EBEGIN()
+EBEGIN_DERIVED(uint32_t)
 // If set, try to create folder
-EPNV(CreateFolder, 1)
+EPN_BIT_FLAG(CreateFolder, 0)
 EEND()
 #undef ENAME
 
