@@ -464,11 +464,17 @@ FARPROC FindProcAddress2(const char *dll, const char *name) {
 //////////////////////////////////////////////////////////////////////////
 
 int getentropy(void *buffer, size_t length) {
-    NTSTATUS status = BCryptGenRandom(BCRYPT_RNG_ALG_HANDLE, (unsigned char *)buffer, length, 0);
-    if (status == 0) {
-        return 0;
-    } else {
-        errno = EINVAL;
+    if (length > 256) {
+        // BCryptGenRandom can generate more than this - but getentropy can't.
+        errno = EIO;
         return -1;
     }
+
+    NTSTATUS status = BCryptGenRandom(BCRYPT_RNG_ALG_HANDLE, (unsigned char *)buffer, length, 0);
+    if (!BCRYPT_SUCCESS(status)) {
+        errno = EIO;
+        return -1;
+    }
+
+    return 0;
 }
